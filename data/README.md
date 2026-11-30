@@ -15,5 +15,7 @@ Small CSV files the app reads. The first four are built by `notebooks/training_w
   shares, stockholders' equity) and price for the Altman Z-score
   Both backups are saved in Colab by `notebooks/yahoo_backup.ipynb`. The app uses them only when
   Yahoo refuses live requests from Streamlit Cloud, and shows their date
+- ai_usage_log.csv: my AI usage log (entry number, date, build step or file, and how AI helped), the
+  same rows as my Word AI usage log; the Sources & AI page shows and searches it
 
 No raw WRDS data is stored in this repo.

@@ -116,9 +116,10 @@ AI_AREAS = [
     ["Design and professor feedback", "31 to 34",
      "Built the dashboard layout, Dark mode, the line checkboxes, the range for beta and the text size control",
      "Asked for each change; the beta range and text size came from Prof. Wysocki's check-in feedback"],
-    ["Final requirements", "35 and later",
-     "Built the Concepts & Help, Sources & AI and Source Code pages",
-     "Made the Colab links and reviewed and approved each page"],
+    ["Final requirements", "35 to 39",
+     "Built the Concepts & Help, Sources & AI and Source Code pages, fixed the code boxes on phones, and updated "
+     "the README and my How It Works guide",
+     "Made the Colab links, reviewed and approved each page, and spotted the broken line numbers on a phone"],
 ]
 
 

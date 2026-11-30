@@ -127,7 +127,8 @@ with app_tab:
     for f in picked:
         text = (ROOT / f).read_text()
         st.markdown(f"**{f}** ({lines(f)}): {describe(f)}")
-        st.code(text, language="python" if f.endswith(".py") else "text", line_numbers=True, wrap_lines=True)
+        st.code(text, language="python" if f.endswith(".py") else "text",
+                line_numbers=True, wrap_lines=True)
 
 # ---------- Tab 2: the Colab notebooks ----------
 with colab_tab:

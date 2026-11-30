@@ -12,11 +12,18 @@ AC420 A1 Introduction to Financial Analytics (Fall 2026, Prof. Peter Wysocki), i
    plain-English line under them; try the bear, base and bull buttons on the growth card.
 3. Open any card's "What does this mean?" button for the explanation, and add a suggested stock if your
    score is outside your comfort level.
-4. Use the sidebar pages for the math, valuations, more stock ideas and the data behind it all.
-5. Use **Text size** (- and +, in 10% steps from 70% to 200%) to make text and charts bigger or smaller, and
+4. Use the sidebar pages under **Analyze** for the math, valuations, more stock ideas and the data behind it all.
+5. New to investing? Open **Concepts & Help** under **Learn & reference**: every idea the app uses in plain
+   English, with its formula, an example and a link to where it appears, plus tips and answers to common
+   questions. **Sources & AI** lists every data source, class notebook and library and how AI was used, and
+   **Source Code** shows all of the app's code and the Colab notebooks.
+6. Use **Text size** (- and +, in 10% steps from 70% to 200%) to make text and charts bigger or smaller, and
    flip the **Dark mode** switch for a dark theme. Both sit next to the title, or in the sidebar on other pages.
 
 ## Pages
+The sidebar groups the pages in two sections.
+
+**Analyze**
 - **Portfolio Builder (homepage dashboard):** a control bar for the inputs, four KPI cards, a 2 x 2 grid
   (risk score gauge vs. SPY, bear/base/bull growth vs. SPY, allocation by stock and sector, fair-value
   check) with explanations behind "What does this mean?" buttons, and "Balance your risk" suggestions
@@ -30,6 +37,19 @@ AC420 A1 Introduction to Financial Analytics (Fall 2026, Prof. Peter Wysocki), i
 - **Stock Ideas:** every S&P 100 stock tested as a 10% addition, with filters and Add buttons
 - **Data Check:** the hygiene checklist, raw returns, summary statistics, a boxplot of extreme months,
   and where every input comes from and how fresh it is
+
+**Learn & reference**
+- **Concepts & Help:** 29 key finance and accounting concepts in six groups (risk and return, market risk
+  models, performance, accounting and valuation, data and statistics, and FactorFolio's own measures),
+  each with a plain-English explanation, its formula, a worked example, where it shows up in the app and
+  the lecture it comes from, plus a search box; a second tab has a quick start, what each page is for,
+  tips, what to do if something looks wrong, and common questions
+- **Sources & AI:** every data source with how fresh it is, the AC420 class notebooks the code adapts,
+  my four Colab notebooks with their links, the library versions, other references, and how AI was used:
+  a summary by area and the full, searchable AI usage log with a CSV download
+- **Source Code:** a map of every code file and the full code of each one, read from the running app so
+  it always matches the live version, every cell of the four Colab notebooks, a link to this repo and a
+  .zip download of all the code
 
 ## How the numbers are made
 - **Risk score (0 to 100):** beta (40%), monthly volatility (25%) and the firm-specific share of risk,
@@ -76,6 +96,8 @@ AC420 A1 Introduction to Financial Analytics (Fall 2026, Prof. Peter Wysocki), i
   checks that a suggestion moves an out-of-band portfolio into or toward its band
 - The app was tested with bad tickers, ETFs, short histories, missing weights, more than 15 stocks and
   Yahoo refusing requests: each shows a warning instead of crashing
+- The Source Code page was checked to show every code file exactly as it is in the repo, and every code
+  cell of the four notebooks; every concept formula was checked against the code that computes it
 
 ## Known limitations
 - Betas, alphas and volatility come from the last 60 months; the future can differ
@@ -102,12 +124,14 @@ streamlit run streamlit_app.py
 
 ## Repo layout
 - `streamlit_app.py`: homepage (Portfolio Builder) and page navigation
-- `app_pages/`: Risk Deep Dive, Projections & Valuation, Stock Ideas, Data Check, Concepts & Help (the folder
-  is not called `pages/`, because Streamlit would also read that name as an older way of listing pages)
+- `app_pages/`: Risk Deep Dive, Projections & Valuation, Stock Ideas, Data Check, Concepts & Help, Sources &
+  AI and Source Code (the folder is not called `pages/`, because Streamlit would also read that name as an
+  older way of listing pages)
 - `core/`: calculations (`data`, `models`, `scoring`, `projections`, `valuation`, `suggestions`),
-  `yahoo.py`, which handles Yahoo lookups that can be refused on Streamlit Cloud, and `theme.py`, the
-  light/dark switch, text size control and theme-aware chart colors
-- `data/`: small CSV files the app reads (see `data/README.md`)
+  `yahoo.py`, which handles Yahoo lookups that can be refused on Streamlit Cloud, `theme.py`, the
+  light/dark switch, text size control and theme-aware chart colors, and the text for the reference
+  pages (`concepts.py` for Concepts & Help, `sources.py` for Sources & AI and the Colab links)
+- `data/`: small CSV files the app reads, including the AI usage log (see `data/README.md`)
 - `notebooks/`: offline training (`training_wrds`), known-answer tests, calibration and the Yahoo backup
 
 ## Code credits
@@ -119,6 +143,9 @@ streamlit run streamlit_app.py
 - Dashboard layout and the light/dark switch use Streamlit's documented `st.popover`,
   `st.segmented_control`, bordered `st.container`, `st.metric(border=True)`, `st.context` and
   `st.html`; the switch stores the same theme choice as Streamlit's own Settings menu
-- Written with AI assistance (Claude by Anthropic); my AI usage log records how AI helped with each part
+- The sidebar sections and reference pages use Streamlit's documented `st.navigation`, `st.page_link`,
+  `st.latex`, `st.table`, `st.code`, `st.link_button` and `st.download_button`
+- Written with AI assistance (Claude by Anthropic); my AI usage log records how AI helped with each part,
+  and the full log is on the Sources & AI page (and in `data/ai_usage_log.csv`)
 
 For education only, not investment advice.
