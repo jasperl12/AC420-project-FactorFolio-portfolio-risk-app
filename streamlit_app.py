@@ -290,7 +290,7 @@ def portfolio_builder():
                                          yahoo.financials_snapshot_date())
             if fin_note:
                 st.caption(fin_note)
-            st.page_link("pages/1_Risk_Deep_Dive.py", label="See every part of the score", icon="🧮")
+            st.page_link("app_pages/1_Risk_Deep_Dive.py", label="See every part of the score", icon="🧮")
 
     with right.container(border=True, height="stretch"):
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
@@ -331,7 +331,7 @@ def portfolio_builder():
             st.caption(f"Risk-free rate: {rf['note']} Equity risk premium: {projections.ERP:.1%} (Lecture 15). "
                        "Bear and bull: the 25th and 75th percentiles of annual U.S. market returns from 1927 to "
                        "2025 (Ken French Data Library). These are scenarios, not predictions.")
-            st.page_link("pages/2_Projections_and_Valuation.py", label="Try your own assumptions", icon="📈")
+            st.page_link("app_pages/2_Projections_and_Valuation.py", label="Try your own assumptions", icon="📈")
 
     # ---------- Row 2: allocation | fair value ----------
     left, right = grid_row()
@@ -397,7 +397,7 @@ def portfolio_builder():
                 st.caption(f"Each range runs from the DCF value ({scenario.lower()} case, long-term growth "
                            f"{val['g_lt'][scenario]:.0%}; Lecture 15) to the peer comparables value (median P/E of "
                            f"similar S&P 100 stocks × next-year EPS; Lecture 16).")
-                st.page_link("pages/2_Projections_and_Valuation.py", label="See the DCF and peer comparables",
+                st.page_link("app_pages/2_Projections_and_Valuation.py", label="See the DCF and peer comparables",
                              icon="📈")
 
     # ---------- Balance your risk (outline 5.7; only when the score is outside the comfort level) ----------
@@ -425,31 +425,40 @@ def portfolio_builder():
                         st.button(f"Add {t} (score {row['new_score']:.0f})", key=f"add_{t}",
                                   on_click=suggestions.add_to_holdings, args=([t],), disabled=full,
                                   help=f"{row['name']}: {row['sector']}{new_sector}. Beta {row['beta']:.2f}.")
-                    st.page_link("pages/3_Stock_Ideas.py", label="More ideas", icon="💡")
+                    st.page_link("app_pages/3_Stock_Ideas.py", label="More ideas", icon="💡")
                 if full:
                     st.caption(f"You already hold {MAX_STOCKS} stocks, the most FactorFolio handles.")
 
     # ---------- Footer ----------
     with st.container(horizontal=True, horizontal_alignment="center", gap="medium"):
-        st.page_link("pages/1_Risk_Deep_Dive.py", label="Risk Deep Dive", icon="🧮")
-        st.page_link("pages/2_Projections_and_Valuation.py", label="Projections & Valuation", icon="📈")
-        st.page_link("pages/3_Stock_Ideas.py", label="Stock Ideas", icon="💡")
-        st.page_link("pages/4_Data_Check.py", label="Data Check", icon="🔍")
+        st.page_link("app_pages/1_Risk_Deep_Dive.py", label="Risk Deep Dive", icon="🧮")
+        st.page_link("app_pages/2_Projections_and_Valuation.py", label="Projections & Valuation", icon="📈")
+        st.page_link("app_pages/3_Stock_Ideas.py", label="Stock Ideas", icon="💡")
+        st.page_link("app_pages/4_Data_Check.py", label="Data Check", icon="🔍")
+        st.page_link("app_pages/5_Concepts_and_Help.py", label="Concepts & Help", icon="📘")
     rf_date = f" on {rf['as_of']}" if rf["as_of"] else ""
     st.caption(f"For education only, not investment advice. Prices from Yahoo Finance through "
                f"{ds['as_of']['prices']}; Fama-French factors from Ken French's Data Library through "
                f"{ds['as_of']['factors']}; risk-free rate {rf['rf']:.2%}{rf_date}.")
 
 
-pages = [
-    st.Page(portfolio_builder, title="Portfolio Builder", icon="📊", default=True),
-    st.Page("pages/1_Risk_Deep_Dive.py", title="Risk Deep Dive", icon="🧮"),
-    st.Page("pages/2_Projections_and_Valuation.py", title="Projections & Valuation", icon="📈"),
-    st.Page("pages/3_Stock_Ideas.py", title="Stock Ideas", icon="💡"),
-    st.Page("pages/4_Data_Check.py", title="Data Check", icon="🔍"),
-]
-theme.restore_after_reload()                      # inputs saved just before a light/dark switch
-theme.apply_request([p.url_path for p in pages])  # the switch was flipped: save, store the theme, reload
+# The sidebar has two groups: the analysis pages, then the learning and reference pages the final project
+# requirements ask for (concepts and help, sources and AI, source code)
+pages = {
+    "Analyze": [
+        st.Page(portfolio_builder, title="Portfolio Builder", icon="📊", default=True),
+        st.Page("app_pages/1_Risk_Deep_Dive.py", title="Risk Deep Dive", icon="🧮"),
+        st.Page("app_pages/2_Projections_and_Valuation.py", title="Projections & Valuation", icon="📈"),
+        st.Page("app_pages/3_Stock_Ideas.py", title="Stock Ideas", icon="💡"),
+        st.Page("app_pages/4_Data_Check.py", title="Data Check", icon="🔍"),
+    ],
+    "Learn & reference": [
+        st.Page("app_pages/5_Concepts_and_Help.py", title="Concepts & Help", icon="📘"),
+    ],
+}
+all_pages = [p for group in pages.values() for p in group]
+theme.restore_after_reload()                          # inputs saved just before a light/dark switch
+theme.apply_request([p.url_path for p in all_pages])  # the switch was flipped: save, store the theme, reload
 page = st.navigation(pages)
 theme.apply_scale()                               # the text size chosen with the - / + buttons
 if page.url_path != "":                           # the homepage has its own controls next to the title

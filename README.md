@@ -102,7 +102,8 @@ streamlit run streamlit_app.py
 
 ## Repo layout
 - `streamlit_app.py`: homepage (Portfolio Builder) and page navigation
-- `pages/`: Risk Deep Dive, Projections & Valuation, Stock Ideas, Data Check
+- `app_pages/`: Risk Deep Dive, Projections & Valuation, Stock Ideas, Data Check, Concepts & Help (the folder
+  is not called `pages/`, because Streamlit would also read that name as an older way of listing pages)
 - `core/`: calculations (`data`, `models`, `scoring`, `projections`, `valuation`, `suggestions`),
   `yahoo.py`, which handles Yahoo lookups that can be refused on Streamlit Cloud, and `theme.py`, the
   light/dark switch, text size control and theme-aware chart colors
