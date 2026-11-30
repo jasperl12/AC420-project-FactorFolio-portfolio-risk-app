@@ -81,6 +81,24 @@ def zip_of_everything():
 
 
 st.set_page_config(page_title="Source Code | FactorFolio", layout="centered")
+# Code boxes on a phone. 1) Line numbers stay on one line: when a long line of code wrapped, the number
+# column was squeezed and "104" broke into "10" over "4". The column now never shrinks, always has room for
+# three digits (so the code lines up), and each number sits next to the first row of its line. The extra
+# "code" and ".comment" make the rule more specific than Streamlit's own "min-width: 2rem !important".
+# 2) Long pieces of code with no spaces (like horizontal_alignment="distribute",) now break onto the next
+# row instead of running off the right edge, so nothing needs sideways scrolling.
+st.html("""<style>
+[data-testid="stCode"] code .linenumber.comment {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  min-width: calc(3ch + 1.1em) !important;
+  align-self: flex-start !important;
+}
+[data-testid="stCode"] code .linenumber + span {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+</style>""")
 st.title("Source Code")
 files = app_files()
 total = sum(len((ROOT / f).read_text().splitlines()) for f in files)
