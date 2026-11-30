@@ -68,6 +68,8 @@ with class_tab:
             st.write(nb["what"])
             st.caption(f"When it runs: {nb['when']}")
             st.link_button("Open in Colab", nb["link"], icon=":material/open_in_new:")
+    st.page_link("app_pages/7_Source_Code.py", label="Read every notebook's full code on the Source Code page",
+                 icon=":material/arrow_forward:")
 
 # ---------- Tab 3: software and other references ----------
 with software_tab:

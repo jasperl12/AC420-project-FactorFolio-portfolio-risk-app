@@ -437,6 +437,7 @@ def portfolio_builder():
         st.page_link("app_pages/4_Data_Check.py", label="Data Check", icon="🔍")
         st.page_link("app_pages/5_Concepts_and_Help.py", label="Concepts & Help", icon="📘")
         st.page_link("app_pages/6_Sources_and_AI.py", label="Sources & AI", icon="📚")
+        st.page_link("app_pages/7_Source_Code.py", label="Source Code", icon="💻")
     rf_date = f" on {rf['as_of']}" if rf["as_of"] else ""
     st.caption(f"For education only, not investment advice. Prices from Yahoo Finance through "
                f"{ds['as_of']['prices']}; Fama-French factors from Ken French's Data Library through "
@@ -456,6 +457,7 @@ pages = {
     "Learn & reference": [
         st.Page("app_pages/5_Concepts_and_Help.py", title="Concepts & Help", icon="📘"),
         st.Page("app_pages/6_Sources_and_AI.py", title="Sources & AI", icon="📚"),
+        st.Page("app_pages/7_Source_Code.py", title="Source Code", icon="💻"),
     ],
 }
 all_pages = [p for group in pages.values() for p in group]
