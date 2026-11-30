@@ -58,6 +58,12 @@ def describe(path):
     return ""
 
 
+def lines(path):
+    """'1 line' or '340 lines'."""
+    n = len((ROOT / path).read_text().splitlines())
+    return f"{n} line" if n == 1 else f"{n} lines"
+
+
 def notebook_cells(path):
     """The notes (markdown) and code cells of a Colab notebook, in order."""
     nb = json.loads((ROOT / path).read_text())
@@ -94,8 +100,7 @@ with app_tab:
     st.caption("The pages only display things; the finance math lives in core/, so the same functions are tested "
                "in the known-answer notebook and reused on every page.")
     # a list (not a table) so it wraps on a phone; file names in `code` style so __init__ isn't read as bold
-    st.markdown("\n".join(f"- `{f}` ({len((ROOT / f).read_text().splitlines())} lines): {describe(f)}"
-                          for f in files))
+    st.markdown("\n".join(f"- `{f}` ({lines(f)}): {describe(f)}" for f in files))
 
     st.subheader("Read the code")
     show_all = st.toggle("Show every file on one page", help="Long: over 4,000 lines. Handy for printing or searching "
@@ -103,7 +108,7 @@ with app_tab:
     picked = files if show_all else [st.selectbox("File", files, format_func=lambda f: f"{f}: {describe(f)}")]
     for f in picked:
         text = (ROOT / f).read_text()
-        st.markdown(f"**{f}** ({len(text.splitlines())} lines): {describe(f)}")
+        st.markdown(f"**{f}** ({lines(f)}): {describe(f)}")
         st.code(text, language="python" if f.endswith(".py") else "text", line_numbers=True, wrap_lines=True)
 
 # ---------- Tab 2: the Colab notebooks ----------
